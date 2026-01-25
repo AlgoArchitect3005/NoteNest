@@ -49,3 +49,5 @@ Dark mode toggle
 Keyboard shortcuts
 
 Auto file restore on startup
+URL:
+https://www.linkedin.com/posts/yash-gupta-190854327_built-a-feature-rich-java-swing-notepad-activity-7420851034459357185-L0tL?utm_source=share&utm_medium=member_android&rcm=ACoAAFKHgPwBGPhHxmsPKd9MEzDBX0_LrOtAf6E
