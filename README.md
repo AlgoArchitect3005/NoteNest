@@ -1,53 +1,141 @@
-📝 NoteNest – Java Swing Notepad Application
+# NoteNest
 
-NoteNest is a lightweight and modern desktop Notepad application built using Java Swing, designed to provide a clean writing experience with essential productivity features and a polished UI.
+![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)
+![UI](https://img.shields.io/badge/UI-Swing-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-This project focuses on core Java concepts, desktop UI development, and real-world usability features.
+**A cozy space for all your thoughts and ideas.**
+NoteNest is a modern, crash-proof, tabbed text editor written in pure Java Swing: one source file, zero dependencies, with a fully custom-painted UI.
 
-🚀 Features
+<p align="center">
+  <img src="docs/screenshots/editor-midnight.png" alt="NoteNest in the Midnight theme" width="800">
+</p>
 
-📄 Create, Open, Save & Save As text files
+## Screenshots
 
-🔁 Automatically opens the last accessed file on app launch (Preferences API)
+| Floating find bar | Command palette | Mint theme |
+| --- | --- | --- |
+| <img src="docs/screenshots/find-bar.png" width="280"> | <img src="docs/screenshots/command-palette.png" width="280"> | <img src="docs/screenshots/theme-mint.png" width="280"> |
 
-🌙 Dark Mode with gradient background
+## Features
 
-⌨️ Keyboard shortcuts for faster productivity
+**Look and feel**
+- Custom-painted UI: animated icon buttons, rounded tabs, toasts, floating cards with soft shadows
+- Four themes: **Paper**, **Midnight**, **Dusk**, **Mint**
+- Current-line highlight, accent-colored line numbers, thin custom scrollbars
+- Zen mode (`F11`) for distraction-free writing
 
-New, Open, Save, Save As
+**Interactive tools**
+- **Command palette** (`Ctrl+K`): fuzzy-search every action, open tab and recent file
+- **Floating find and replace bar**: live match highlighting, "3 of 12" counter, match case, whole word, regex
+- Drag tabs to reorder, middle-click to close, drag and drop files to open
+- Clickable status bar: switch line endings, toggle UTF-8 BOM, reset zoom, jump to a line
 
-Cut, Copy, Paste
+**Built to never lose your work**
+- Unsaved tabs (even untitled ones) are backed up every 10 seconds and restored after a crash or close
+- Detects files changed on disk and offers to reload
+- Keeps each file's original encoding (UTF-8 or legacy) and line endings (LF or CRLF)
 
-Toggle Dark Mode
+**Editing**
+- Undo/redo with grouped edits (replace all is a single undo step)
+- Duplicate, delete and move lines; indent/outdent selected lines with `Tab` / `Shift+Tab`
+- UPPERCASE / lowercase selection, trim trailing spaces, insert date and time
+- Word wrap, zoom (`Ctrl+Wheel`), font picker, print
 
-🔄 Word Wrap toggle
+## Getting started
 
-📜 Scrollable text area for long content
+### Requirements
 
-🧼 Clean and minimal menu-driven interface
+- JDK 17 or newer
 
-🛠 Tech Stack
+### Build and run
 
-Java
+```bash
+git clone https://github.com/AlgoArchitect3005/NoteNest.git
+cd NoteNest
+javac -d out src/Notepad.java
+java -cp out Notepad
+```
 
-Java Swing
+Open files directly from the command line:
 
-AWT
+```bash
+java -cp out Notepad notes.txt todo.md
+```
 
-Preferences API
+### Package as a runnable JAR (optional)
 
-File I/O
+```bash
+javac -d out src/Notepad.java
+jar --create --file NoteNest.jar --main-class Notepad -C out .
+java -jar NoteNest.jar
+```
 
-📸 Demo
+## Keyboard shortcuts
 
-🎥 A short demo video is available on LinkedIn showcasing:
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+K` | Command palette |
+| `Ctrl+N` / `Ctrl+O` / `Ctrl+S` | New tab / Open / Save |
+| `Ctrl+Shift+S` / `Ctrl+Alt+S` | Save As / Save All |
+| `Ctrl+W` | Close tab |
+| `Ctrl+F` / `Ctrl+H` | Find / Replace |
+| `Enter` / `Shift+Enter` | Next / previous match |
+| `F3` / `Shift+F3` | Find next / previous |
+| `Ctrl+G` | Go to line |
+| `Ctrl+D` | Duplicate line or selection |
+| `Ctrl+Shift+K` | Delete line |
+| `Alt+Up` / `Alt+Down` | Move line |
+| `Tab` / `Shift+Tab` | Indent / outdent |
+| `Ctrl+U` / `Ctrl+Shift+U` | lowercase / UPPERCASE selection |
+| `F5` | Insert date and time |
+| `Alt+Z` | Toggle word wrap |
+| `Ctrl+Shift+D` | Next theme |
+| `F11` | Zen mode |
+| `Ctrl +` / `Ctrl -` / `Ctrl 0` or `Ctrl+Wheel` | Zoom |
+| `Ctrl+PageUp` / `Ctrl+PageDown` | Previous / next tab |
 
-File operations
+On macOS, `Ctrl` is `Cmd`.
 
-Dark mode toggle
+## How it works
 
-Keyboard shortcuts
+Everything lives in `src/Notepad.java`:
 
-Auto file restore on startup
-URL:
-https://www.linkedin.com/posts/yash-gupta-190854327_built-a-feature-rich-java-swing-notepad-activity-7420851034459357185-L0tL?utm_source=share&utm_medium=member_android&rcm=ACoAAFKHgPwBGPhHxmsPKd9MEzDBX0_LrOtAf6E
+| Part | What it does |
+| --- | --- |
+| `Theme` | Color palettes; `applyTheme()` pushes them into Swing's `UIManager` and repaints custom components |
+| `Hov`, `IconButton`, `Chip`, `StatusItem` | Small animated widgets (hover easing via `javax.swing.Timer`) |
+| `Icons` | Vector icons drawn with Java2D, so they stay sharp at any DPI |
+| `FlatTabsUI`, `FlatScrollUI` | Custom `BasicTabbedPaneUI` and `BasicScrollBarUI` |
+| `DocTab`, `Editor` | One tab: text area, line numbers, undo manager, encoding and line-ending state |
+| `FindBar`, `Palette`, `Toast` | Floating overlays added to the frame's `JLayeredPane` |
+| `saveSession()` / `restoreSession()` | Crash-safe session in `~/.notenest/` |
+
+### Where data is stored
+
+- `~/.notenest/session.properties` and `~/.notenest/backup/`: open tabs and unsaved content
+- Java `Preferences` (node `NoteNest`): theme, font, zoom, window size, recent files
+
+Closing the window keeps unsaved tabs in the session instead of prompting, and they come back on the next launch. If the session can't be written, NoteNest falls back to the classic "Save changes?" prompts.
+
+## Roadmap
+
+- [ ] Syntax highlighting for common languages
+- [ ] Find in all open tabs
+- [ ] Markdown preview
+- [ ] Custom theme files
+- [ ] Split view
+
+## Contributing
+
+Issues and pull requests are welcome. For larger changes, please open an issue first to discuss what you'd like to change.
+
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m "Add my feature"`
+4. Push and open a pull request
+
+## License
+
+[MIT](LICENSE) © 2026 Yash Gupta
